@@ -1,5 +1,23 @@
 # tesserae-device-firmware
 
+> [!NOTE]
+> **This fork tests a fix for missed refreshes on the paperlesspaper OpenPaper 7.**
+> The firmware changes live on [`fix/openpaper-7-frame-allocation`](https://github.com/originell/tesserae-device-firmware/tree/fix/openpaper-7-frame-allocation).
+> The `main` branch here keeps the [upstream firmware](https://github.com/dmellok/tesserae-device-firmware) unchanged.
+>
+> On some wakes, the panel stayed on the Tesserae logo or showed an old dashboard.
+> A USB log caught the download running out of memory. The ESP32-C6 needs one
+> contiguous 192,000-byte block for the image, and network buffers can leave
+> too little contiguous space by the time the first bytes arrive.
+>
+> The experimental branch reserves the frame before starting a plain HTTP
+> download and reduces the HTTP and Wi-Fi receive buffers. HTTPS keeps its
+> existing download path so the TLS handshake has room.
+>
+> **Testing is ongoing.** Manual refreshes succeeded on an OpenPaper 7 with
+> USB connected. Scheduled refreshes on batteries and the impact on battery
+> life still need real-world verification.
+
 One **ESP-IDF** firmware that drives **many e-paper devices from a single
 codebase**, part of the [Tesserae](https://github.com/dmellok) self-hosted
 e-ink dashboard ecosystem. It is a battery-first, deep-sleep client: each wake
